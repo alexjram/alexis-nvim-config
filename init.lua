@@ -101,6 +101,15 @@ do
   -- Set to true if you have a Nerd Font installed and selected in the terminal
   vim.g.have_nerd_font = true
 
+  -- Re-enable the legacy netrw file explorer for directories.
+  -- Neovim 0.13 replaced netrw with a minimal, read-only directory listing
+  -- (`:help dir`); this restores the classic explorer with its file management
+  -- commands: % create file, d create dir, D delete, R rename, - go up.
+  if vim.fn.has 'nvim-0.13' == 1 then
+    vim.g.loaded_nvim_dir_plugin = 1 -- disable the new builtin "dir" plugin
+    vim.cmd.packadd 'netrw'
+  end
+
   -- [[ Setting options ]]
   --  See `:help vim.o`
   -- NOTE: You can change these options as you wish!
